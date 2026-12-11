@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006391;
-	b=B4CMSuFnNB6VTrIAbe5RZzbQEDA65q9hTU8zKr4aernB+roZIq3ro5cYNq1IOi7RR79q
-	 WxUfJkWecVycUqXvxC7vL8beQ6XqEzXbstlirprwp/H1A0X87qX2rJ7Snz2sNhnAUoCen
-	 a1/N6d32KKO+B1Ka0RyEkBtnKdtlfHGP8081aCxrryRb/7P1fDudkfUh2SN7pSLiu3woL
-	 HOmHRlqOGSkFhjiCUGrQy3zGTiABQfOHLbacki6xhPAwoNf0gHyUcTJzXrrYboHCGDSEi
-	 lEIEOCxxo0VYEL/iwXXEpWIsn3io6ZrXTi2Um8v7wYyQ4B+xAeREoyct+IsdArJCgRg==
+	t=1797006853;
+	b=1pL0heOWz18WCUppFL5+s4DjuUmErD/pjxirlNnC2+rH6/ec9YJKykSlrxUdGLOz1LgS
+	 ZmAXob/vqvy66a6hU9Mel8LNiIYgUz76GqOQ+5sE5KD9zmAJRWeimLUCFG67ybGYmnvaX
+	 La6XdV5fbGdHtgobMgYupib07r/wDcLr00xGXBEWOe/fQi86m8i0dzaru5Vef11KvNcUa
+	 IQ8pSFb3x7Mw8HUUomVeL7TFcR1g9+PfLy4enTMau6gew4JQANvA4SgMu4BEI6ULU1Ogt
+	 /evEQsvEt8DuUadXZiBuxfkZ7uwynG6ASaOdbJITNgYZ9/Ezv98vWq0lFMQ2f7TusrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=CfC1lPEETyAhDLFoltewn6k7wOdQOtzoZHnFWdOdUcs=;
-	b=3STuHh4yQjoPatBBKv9oZ6cMAILCB6fpgVItzf1chjN5q/hw8BBgN4wLAVCTu789T++S
-	 jwnCDOiw7Erizr/PQtSdXUbGc5+lXkXdkh5b9zM8oi9khf8QJ16A9Y1X5y4LaWAdbs3C5
-	 pwGvdPCokPENq4A0xn0WYmYMdUSCQB5/8D3Y8yxIgqkbtnwTloekfr9sqQMyt0cejZ4iX
-	 R9RLOiJZREj8JEVYrIRqGIp6CxgZbgu0G9IJUcm7x48qiD1GAmAIY0OtB6UwBM0NP7X/Z
-	 RDCxUZXQkBNx5FjHCny24MhjYtuu+oSiJ5OswOqOdlSVBHn03rW4+XhyASKeKK2Mzeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DtY0SgD/bwUNRtjFMTT1UWU0JCvt+hob9ztlT7m4j5w=;
+	b=IG6YG+Qny85tAIFUNkI5qmKrguwJoe801LOTAcHD3RNiNnigfiKrK+4Liwo+lj99jcG9
+	 qFMlrzlp7L45HlN8yOmuzTHv/bBp2lZcyNjQ63KGr9CB9NRMhGv5M0QJCYnPqcvcw+net
+	 7Z0mCr555EMRQYN3OpZSbOHM+N0/9Z5gvw/+rFu8I99Q15xwwoDXIOxiVqM5EMbfhYy9L
+	 mE8GiC+JU6dSqcV0bX9h7PPDeEOWh6xZf9VAnaHXVXWHiFNWhLRGo0i3MF54KzWnKLtrT
+	 5D0BW98vph46Go3UObRaVjK/U/ai95MMiplPfIMUJ1sOV/A2XXvE02ATzLMfZCqC1eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=iGYhTHet;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JD3HeCdD;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07253606A33C
-	for <linux-sparse@vger.kernel.org>; Fri, 11 Dec 2026 16:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07253606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1440F606A31A;
+	Fri, 11 Dec 2026 16:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1440F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=iGYhTHet
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55410acdb0so172083166b.1
-        for <linux-sparse@vger.kernel.org>; Fri, 11 Dec 2026 08:26:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797006388; x=1797611188; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CfC1lPEETyAhDLFoltewn6k7wOdQOtzoZHnFWdOdUcs=;
-        b=iGYhTHetYbJQe4AQqPeP4mOQeeZnBiwomDSuKaCYKzVrV3Xp6deJ+CyY9A+j6j+m5L
-         uf3RtkXf7+S+hxu2VAqrALjjetyC4Ui4EsQ8J5PhaBFaGbbVRxcIe3VO6Jqmc3MzTOAQ
-         Xi85fChFYd0xDvN48jquPXNDSHb7r5INbxvQo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006388; x=1797611188;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CfC1lPEETyAhDLFoltewn6k7wOdQOtzoZHnFWdOdUcs=;
-        b=V8TdtQpDeztnndVPzaeL9czAMVlptV49Us/VbHOdLj7iTNQuTFZHaoXwur+1i8N50w
-         uLIsxhPPLCjw4Se8OiVGXXkTWE58uY+C0U1qBYHd/6yd/le5YLkSnDRb0CF3k+rb4ypu
-         qluV7dIo3Iw+tKYp24jMnZcFsDkO6xp2r/8lKhWbk9P2BxO3se2tt3T5a4vpT6JYkwAS
-         45C6G3Ge0ieWrvY7oOh9DR+0IHBlLA7s/20P8FoJVc7Y78TX/UlhMA9xYiTxhS5LqrkP
-         1Ojue6oleXYluK8wSUyE+omJWwhS0RjpmiPpoHZ1wv7HAba+A5+/3N29+3xJN/rD7jnX
-         bWNg==
-X-Forwarded-Encrypted: i=1; AL+hErGKmg65Z4VgcL6sXeEPo1CsZu3YzBUAFsfVlThYgLzc7L/8Yumd23yPk4YcZGWCFHqzh+Dms9OukDguip0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8M2X8i7+cVatFuTi/D2jtiMaACB8uBknfjV3pt/0DLajAjzGLH
-	JZ70q6hFN4p434ZbS/g0rNyvitmGQJWQ8ZTe6vIrTtUmsSWTzsnL2Qzs1VKcdQmaLOgw/pHSxOH
-	6Kr80txw=
-X-Gm-Gg: AZFdTZdtUJstb+Lzlg95MJIb/DQp9sBOOVOyijuLs74d5asOwwT4o54RiXKmwlFNCJN
-	VaNTNqcVJSs/2PQrA6fxSJLMRwXgVOx7rU9kz2OuiwTTYfFLQqcy/8tIpcmEyO97vtbhiMJyoNG
-	j26KVhK1cp00kWQwNxqDTFeUGn/sS5XbspajppOwMYKsbjN9/En0mo3cBp97Fsdla3VTgD9ngfi
-	wmkjXabrmLMl4b8WYNr3DN+5cgyicASbWdds6ZfhPcWWThNdPoJ/kkJmBsuFz7x7mPJRp7ZjeWw
-	ZqxKv/oKMVnf0aRecPH9BpetHz/LvCYsDVzGlauMsMN97qAVkSVNitbLJwhI29ns8nzGbSdP1hn
-	FVFoXwn+ONVACCZpAswhkHVR26H6lt8jgPfifKLWfFqWg5md/gIzoBoQAZl1NCgEuL3Jv4DN5Hx
-	x24aY5icS/M1lehSfSdMIgaftiqlHHue7vxWQxk396HG9tMRJAesV+VtX1rEEXkn2RzXXqks6sp
-	RXNvRTlMFdwXOVBoAQ8BKsH6nzfaUG69OGvTgI8IUKLEf9ooHbfRanK153ZNsDSmfq2x3dND9bE
-	FZfNnCdToqdLvDKr9KVrKBnGaIuUy2ZEW5QO2yfzcGxr/85FttOE5ZLEj/ctVdRtjkWKyXnQYtT
-	hr5g=
-X-Received: by 2002:a17:907:c1e:b0:c52:75a6:1640 with SMTP id a640c23a62f3a-c55d11a6441mr230402166b.36.1797006388164;
-        Fri, 11 Dec 2026 08:26:28 -0800 (PST)
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com. [209.85.218.48])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0656a80sm96829066b.8.2026.12.11.08.26.27
-        for <linux-sparse@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:26:27 -0800 (PST)
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55410acdb0so172080766b.1
-        for <linux-sparse@vger.kernel.org>; Fri, 11 Dec 2026 08:26:27 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0I7e6xNw+l7HYUL4P1F/hGUkzA4owzAmygGcVZI4XbVi+ANZ9jJs+mmrM80QCPTIhzZDLKb5pczUzF40=@vger.kernel.org
-X-Received: by 2002:a17:907:c1c:b0:c55:9ab9:970a with SMTP id
- a640c23a62f3a-c55d111120cmr231258166b.16.1797006387361; Fri, 11 Dec 2026
- 08:26:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JD3HeCdD
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmFX43gWvz1XMYJL;
+	Fri, 11 Dec 2026 16:34:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797006848; x=1799598849; bh=DtY0SgD/bwUNRtjFMTT1UWU0
+	JCvt+hob9ztlT7m4j5w=; b=JD3HeCdDksj9pPydxOGHAYvt7dOGO9Z0711eSPXk
+	wfNAHRyApvTOsabwXBsUWuKvpWCoXRie9oA63xMhq4lVkEw0VVx13eO5nQ1o9j0G
+	Et+TY9F0xeD7jmMwj+IFpRycJVEcDw4ZxXsMT82NijGmkbTyBQ1P2sHFgLNZ7iqH
+	8vihwvAnLMIJawJ6apH9ngFO2cfGtJUGOegR49oP2EadK4wjCEYxX7K9Sm++6uK3
+	9oDT9IxW5GrLeLhWW8g0VpYhTHTqrEp+L+Fz6ZYSEuot2rZfVD6JqHDqTN0a6Ika
+	1uJddYqfhi6/7VqCS/nlXon2dRI59Jr4IL3o1hS7o+ZOZA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 0RsmcSFEzwaK; Fri, 11 Dec 2026 16:34:08 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmFX039q7z1XMYJK;
+	Fri, 11 Dec 2026 16:34:08 +0000 (UTC)
+Message-ID: <8a2c69ff-3133-42b9-a03c-1ab4ec1bebed@acm.org>
+Date: Fri, 11 Dec 2026 08:34:07 -0800
 X-Mailing-List: linux-sparse@vger.kernel.org
 List-Id: <linux-sparse.vger.kernel.org>
 List-Post: <mailto:linux-sparse@vger.kernel.org>
@@ -94,38 +70,50 @@ List-Unsubscribe: <mailto:linux-sparse+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sparse+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206214429.50817-1-mjguzik@gmail.com> <axwZuFe_PVDj22yi@infradead.org>
-In-Reply-To: <axwZuFe_PVDj22yi@infradead.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 11 Dec 2026 08:26:09 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wh1V+3FDjOK58CSXz1L6usLSQe8BVAtK3e_z5GjcsjNhw@mail.gmail.com>
-X-Gm-Features: Aa3M54q4ohDeBhqtbC8e8CqZpre8dVxW6eZxHNs70MoDIT1u9NWh-w1A9WkYXWI
-Message-ID: <CAHk-=wh1V+3FDjOK58CSXz1L6usLSQe8BVAtK3e_z5GjcsjNhw@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Mateusz Guzik <mjguzik@gmail.com>, brauner@kernel.org, viro@zeniv.linux.org.uk, 
-	jack@suse.cz, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	kernel test robot <lkp@intel.com>, linux-sparse@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+To: Christoph Hellwig <hch@infradead.org>, Mateusz Guzik <mjguzik@gmail.com>
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ kernel test robot <lkp@intel.com>, linux-sparse@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261206214429.50817-1-mjguzik@gmail.com>
+ <axwZuFe_PVDj22yi@infradead.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <axwZuFe_PVDj22yi@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 at 07:41, Christoph Hellwig <hch@infradead.org> wrote:
->
+On 12/11/26 7:41 AM, Christoph Hellwig wrote:
 > On Sun, Dec 06, 2026 at 10:44:28PM +0100, Mateusz Guzik wrote:
-> > --- a/fs/filesystems.c
-> > +++ b/fs/filesystems.c
-> > @@ -247,7 +247,7 @@ static void invalidate_filesystems_string(void)
-> >
-> >       lockdep_assert_held_write(&file_systems_lock);
-> >       file_systems_gen++;
-> > -     old = rcu_replace_pointer(file_systems_string, NULL,
-> > +     old = rcu_replace_pointer(file_systems_string, (struct file_systems_string *)NULL,
->
+>> Fixes: 36b3306779ea ("fs: cache the string generated by reading /proc/filesystems")
+>> Reported-by: kernel test robot <lkp@intel.com>
+>> Closes: https://lore.kernel.org/oe-kbuild-all/20261205021350.CpVtXk0E-lkp@intel.com/
+>> Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+>> ---
+>>   fs/filesystems.c | 5 +++--
+>>   1 file changed, 3 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/fs/filesystems.c b/fs/filesystems.c
+>> index a09f4fd95ac0..319fd02e1667 100644
+>> --- a/fs/filesystems.c
+>> +++ b/fs/filesystems.c
+>> @@ -247,7 +247,7 @@ static void invalidate_filesystems_string(void)
+>>   
+>>   	lockdep_assert_held_write(&file_systems_lock);
+>>   	file_systems_gen++;
+>> -	old = rcu_replace_pointer(file_systems_string, NULL,
+>> +	old = rcu_replace_pointer(file_systems_string, (struct file_systems_string *)NULL,
+> 
 > What version of sparse warns here?  I've got v0.6.5-rc1 here, and it
 > does not while it sees the other one.  And casting NULL pointers is
 > so nonsensical that even if sparse warned, we should rather fix sparse.
+The Linux kernel test robot uses the sparse master branch and that
+branch is ahead of v0.6.5-rc1. While adding C23 support in sparse a
+regression was introduced - sparse no longer handles typeof((void *)0)
+correctly. I have a fix ready and plan to publish it later today.
 
-Yes, if sparse warns for that,it's clearly a sparse bug.
+Thanks,
 
-We should *not* add casts to NULL. We aren't some hot C++ garbage.
-
-               Linus
+Bart.
